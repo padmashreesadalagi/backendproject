@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paradise Hotel - Rating</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <h1>Paradise Hotel Booking</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="rooms.html">Rooms</a>
+  <a href="booking.html">Booking</a>
+  <a href="menu.html">Menu</a>
+  <a href="contact.html">Contact</a>
+  <a href="rating.html">Rating</a>
+</nav>
+
+<section>
+  <h2>Rate Our Hotel</h2>
+  <form id="ratingForm" onsubmit="return submitRating()">
+      <input type="text" id="rname" placeholder="Your Name" required>
+      <select id="stars" required>
+          <option value="">Select Rating</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Very Good</option>
+          <option value="3">3 - Good</option>
+          <option value="2">2 - Poor</option>
+          <option value="1">1 - Terrible</option>
+      </select>
+      <textarea id="feedback" placeholder="Your Feedback" rows="4"></textarea>
+      <button type="submit">Submit Rating</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 Paradise Hotel. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paradise Hotel - Rooms</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f5f5f5; }
+    header { background: #4CAF50; color: white; padding: 20px; text-align: center; }
+    nav { display: flex; justify-content: center; background: #333; }
+    nav a { color: white; padding: 14px 20px; text-decoration: none; text-align: center; }
+    nav a:hover { background: #4CAF50; }
+    section { padding: 50px 20px; }
+    h2 { color: #4CAF50; margin-bottom: 20px; text-align: center; }
+    .rooms { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .room { background: white; padding: 15px; border-radius: 10px; width: 250px; text-align: center; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .room img { width: 100%; border-radius: 10px; }
+    button { background: #4CAF50; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; }
+    button:hover { background: #45a049; }
+    footer { text-align: center; padding: 20px; background: #333; color: white; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Paradise Hotel Booking</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="rooms.html">Rooms</a>
+  <a href="booking.html">Booking</a>
+  <a href="menu.html">Menu</a>
+  <a href="contact.html">Contact</a>
+  <a href="rating.html">Rating</a>
+</nav>
+
+<section>
+  <h2>Our Rooms</h2>
+  <div class="rooms">
+      <div class="room">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRlVPJ17yzpYU1ZjgElatmd7vakHUiY9M3eg&s" alt="Deluxe Room">
+          <h3>Deluxe Room</h3>
+          <p>Price: ₹3000/night</p>
+          <button onclick="bookRoom('Deluxe Room', 3000)">Book Now</button>
+      </div>
+      <div class="room">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWmeMpchH2P0jeIhLs0fnoDtXqYDJJ2agWNw&s" alt="Suite Room">
+          <h3>Suite Room</h3>
+          <p>Price: ₹5000/night</p>
+          <button onclick="bookRoom('Suite Room', 5000)">Book Now</button>
+      </div>
+      <div class="room">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL2sgxBBRchAfh2R9MFXcf8MPgIUduB3L3lg&s" alt="Standard Room">
+          <h3>Standard Room</h3>
+          <p>Price: ₹2000/night</p>
+          <button onclick="bookRoom('Standard Room', 2000)">Book Now</button>
+      </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Paradise Hotel. All Rights Reserved.</p>
+</footer>
+
+<script>
+function bookRoom(room, price) {
+    localStorage.setItem("selectedRoom", room);
+    alert(`You selected ${room} for ₹${price}/night. Redirecting to booking page...`);
+    window.location.href = "booking.html";
+}
+</script>
+</body>
+</html>

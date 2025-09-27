@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paradise Hotel - Booking</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f5f5f5; }
+    header { background: #4CAF50; color: white; padding: 20px; text-align: center; }
+    nav { display: flex; justify-content: center; background: #333; }
+    nav a { color: white; padding: 14px 20px; text-decoration: none; text-align: center; }
+    nav a:hover { background: #4CAF50; }
+    section { padding: 50px 20px; }
+    h2 { color: #4CAF50; margin-bottom: 20px; text-align: center; }
+    form { max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 15px; }
+    input, select { padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 100%; }
+    button { background: #4CAF50; color: white; border: none; padding: 10px; border-radius: 5px; }
+    button:hover { background: #45a049; }
+    footer { text-align: center; padding: 20px; background: #333; color: white; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Paradise Hotel Booking</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="rooms.html">Rooms</a>
+  <a href="booking.html">Booking</a>
+  <a href="menu.html">Menu</a>
+  <a href="contact.html">Contact</a>
+  <a href="rating.html">Rating</a>
+</nav>
+
+<section>
+  <h2>Book Your Room</h2>
+  <form id="bookingForm" onsubmit="return submitBooking()">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <input type="number" id="guests" placeholder="Number of Guests" required>
+      <select id="roomType" required>
+          <option value="">Select Room Type</option>
+          <option value="Deluxe Room">Deluxe Room</option>
+          <option value="Suite Room">Suite Room</option>
+          <option value="Standard Room">Standard Room</option>
+      </select>
+      <input type="date" id="checkin" required>
+      <input type="date" id="checkout" required>
+      <button type="submit">Confirm Booking</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 Paradise Hotel. All Rights Reserved.</p>
+</footer>
+
+<script>
+function submitBooking() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const room = document.getElementById('roomType').value;
+    alert(`Thank you ${name}! Your booking for ${room} is confirmed. We have sent details to ${email}.`);
+    document.getElementById('bookingForm').reset();
+    return false;
+}
+
+window.onload = function () {
+    const selectedRoom = localStorage.getItem("selectedRoom");
+    if (selectedRoom) {
+        document.getElementById('roomType').value = selectedRoom;
+        localStorage.removeItem("selectedRoom");
+    }
+};
+</script>
+</body>
+</html>
